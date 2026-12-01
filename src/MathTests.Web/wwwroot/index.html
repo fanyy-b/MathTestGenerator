@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Matematické testy</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">∑</span><div><strong>Matematické testy</strong><small>Procvičování krok za krokem</small></div></div>
+  <span class="local-tag">● Lokální aplikace</span>
+</header>
+<main>
+  <section class="intro"><p class="eyebrow">PRACOVNÍ LISTY</p><h1>Čas na matematiku.</h1><p>Vytvořte si vlastní test, vytiskněte ho a po vypracování nechte zkontrolovat.</p></section>
+  <section class="panel settings">
+    <div class="section-heading"><div><span class="step">01</span><h2>Nastavení testu</h2></div><span class="muted">Vyberte zadání</span></div>
+    <label for="testType">Typ příkladů</label>
+    <select id="testType"><option value="subtraction-3-digit">Odčítání trojciferných čísel</option></select>
+    <div class="count-row"><div><label for="count">Počet příkladů</label><p class="hint">Od 1 do 100 úloh</p></div><input id="count" type="number" min="1" max="100" value="20"></div>
+    <button class="primary" id="generate">Vygenerovat test <span>→</span></button>
+  </section>
+  <section class="panel worksheet hidden" id="worksheet">
+    <div class="section-heading no-print"><div><span class="step">02</span><h2>Pracovní list</h2></div><button class="subtle" id="newTest">Nový test</button></div>
+    <div class="paper" id="paper">
+      <div class="paper-head"><div><h2>Matematika – odčítání</h2><p>Vypočítej příklady. Piš čitelně.</p></div><div class="student"><span>Jméno:</span><i></i><span>Datum:</span><i></i></div></div>
+      <div class="problems" id="problems"></div>
+      <div class="paper-foot">Zkontroluj si výpočty. Držíme palce!</div>
+    </div>
+    <div class="actions no-print"><button class="secondary" id="print">Tisknout A4</button><button class="primary" id="goCheck">Mám hotovo – zkontrolovat →</button></div>
+  </section>
+  <section class="panel check hidden" id="checkPanel">
+    <div class="section-heading"><div><span class="step">03</span><h2>Kontrola výsledků</h2></div></div>
+    <p class="muted">Vyfoťte vyplněný pracovní list. Fotografie se zpracovává pouze lokálně. Rozpoznané odpovědi vždy zkontrolujte.</p>
+    <label class="upload" for="photo"><span class="upload-icon">＋</span><strong>Vybrat nebo vyfotit pracovní list</strong><small>JPG, PNG nebo jiný obrázek · max. 12 MB</small></label>
+    <input class="hidden" id="photo" type="file" accept="image/*" capture="environment">
+    <div id="ocrStatus" class="status hidden"></div>
+    <div id="answerInputs" class="answer-grid"></div>
+    <button class="primary full" id="checkAnswers">Vyhodnotit test</button>
+    <div id="results" class="results hidden"></div>
+  </section>
+  <footer>MathTestGenerator · Bez účtu, cloudu a externího úložiště</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
