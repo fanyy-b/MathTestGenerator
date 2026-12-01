@@ -5,7 +5,7 @@ namespace MathTests.Core.Recognition;
 /// <summary>Optional local OCR adapter. Requires the Tesseract executable on PATH.</summary>
 public sealed class TesseractAnswerRecognitionService : IAnswerRecognitionService
 {
-    private static readonly Regex Pattern = new(@"^\s*(\d{1,2})\s*[.)]?\s*(\d{1,4})\s*$", RegexOptions.Compiled);
+    private static readonly Regex Pattern = new(@"^\s*(\d{1,2})\s*[.)]?\s*(?:(?:\d{3}\s*[−-]\s*\d{3}\s*=\s*))?(\d{1,4})\s*$", RegexOptions.Compiled);
 
     public async Task<RecognitionResult> RecognizeAsync(Stream image, string fileName, CancellationToken cancellationToken = default)
     {
