@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/MathTests.Core/MathTests.Core.csproj" />
+  <Project Path="src/MathTests.Web/MathTests.Web.csproj" />
+  <Project Path="tests/MathTests.Tests/MathTests.Tests.csproj" />
+</Solution>
